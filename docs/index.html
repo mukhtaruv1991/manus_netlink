@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ضبط الشبكة - NetLink Ultra</title>
+  <style>
+    body { font-family: sans-serif; background: #f9f9f9; text-align: center; padding: 20px; }
+    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; display: inline-block; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 16px; margin-top: 20px; background: #007bff; color: white; border: none; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📶 إعدادات الشبكة المقترحة</h2>
+    <p id="network"></p>
+    <p id="volte"></p>
+    <p id="sim"></p>
+    <button onclick="openSettings()">تنفيذ الإعداد</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode") || "auto";
+    const volte = params.get("volte") || "disable";
+    const sim = params.get("sim") || "unknown";
+
+    document.getElementById("network").innerText = `🔧 نوع الشبكة: ${mode}`;
+    document.getElementById("volte").innerText = `🔊 VoLTE: ${volte}`;
+    document.getElementById("sim").innerText = `📛 الشريحة: ${sim}`;
+
+    function openSettings() {
+      window.location.href = "intent://settings#Intent;action=android.settings.NETWORK_OPERATOR_SETTINGS;end";
+    }
+  </script>
+</body>
+</html>
